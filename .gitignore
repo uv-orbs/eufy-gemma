@@ -1,0 +1,7 @@
+ignore/
+node_modules/
+.env
+captures/
+data/
+logs/
+captcha.png
