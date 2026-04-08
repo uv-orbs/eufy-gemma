@@ -7,3 +7,4 @@ logs/
 captcha.png
 rolling/
 models/
+.DS_Store
