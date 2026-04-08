@@ -6,6 +6,7 @@ const Notifier = require("./lib/Notifier");
 const Inference = require("./lib/Inference");
 const DecisionEngine = require("./lib/DecisionEngine");
 const EufyMonitor = require("./lib/EufyMonitor");
+const Detector = require("./lib/Detector");
 
 // --- Ensure directories ---
 fs.mkdirSync(config.storage.logsDir, { recursive: true });
@@ -87,7 +88,9 @@ function evictOldFiles() {
 async function main() {
   const inference = new Inference();
   const decisionEngine = new DecisionEngine();
-  const monitor = new EufyMonitor(notifier, inference, decisionEngine);
+  const detector = new Detector();
+  const detectorLoaded = await detector.load();
+  const monitor = new EufyMonitor(notifier, inference, decisionEngine, detectorLoaded ? detector : null);
 
   await monitor.connect();
 
